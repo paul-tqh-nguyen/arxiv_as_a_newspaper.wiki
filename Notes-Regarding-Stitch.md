@@ -1,0 +1,17 @@
+We use [MongoDB Stitch](https://medium.com/@nparsons08/mongodb-stitch-your-application-backend-delivered-as-a-service-7cf21d979ed) in order to easily create endpoints that our front end can use to get all the documents necessary for displaying recent papers archived on https://arxiv.org/.
+
+Relevant Issues:
+* https://github.com/paul-tqh-nguyen/arxiv_as_a_newspaper/issues/16
+
+We currently only use one endpoint via [Stitch](https://medium.com/@nparsons08/mongodb-stitch-your-application-backend-delivered-as-a-service-7cf21d979ed) that simply retrieves all of our documents. We sort and display these documents on the front end side of things. 
+
+The [Javascript](https://en.wikipedia.org/wiki/JavaScript) used in [Stitch](https://medium.com/@nparsons08/mongodb-stitch-your-application-backend-delivered-as-a-service-7cf21d979ed) for this endpoint is:
+```
+exports = function(payload, response) {
+    const mongodb = context.services.get("mongodb-atlas");
+    const db = mongodb.db("arxivRecentPapers");
+    const collection = db.collection("recentPapers");
+    const all_documents = collection.find({}).toArray();
+    return  all_documents;
+};
+```
