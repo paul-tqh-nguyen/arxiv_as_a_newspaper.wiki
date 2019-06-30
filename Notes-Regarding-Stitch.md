@@ -27,3 +27,5 @@ curl https://webhooks.mongodb-stitch.com/api/client/v2.0/app/arxivnewspaperfetch
 ```
 curl https://webhooks.mongodb-stitch.com/api/client/v2.0/app/arxivnewspaperfetcher-mkmia/service/arXivNewsPaperListener/incoming_webhook/webhook0 | cut -c1-5000
 ```
+
+If you're interested in using [Stitch](https://medium.com/@nparsons08/mongodb-stitch-your-application-backend-delivered-as-a-service-7cf21d979ed) for your own applications, I found this [tutorial](https://www.youtube.com/watch?v=WBEzGFpAnhY) particularly useful.
