@@ -16,7 +16,14 @@ exports = function(payload, response) {
 };
 ```
 
-To hit this endpoint, try the following:
+To hit this endpoint, try the following (NOTE: This can flood your buffer as this grabs the whole DB):
 ```
 curl https://webhooks.mongodb-stitch.com/api/client/v2.0/app/arxivnewspaperfetcher-mkmia/service/arXivNewsPaperListener/incoming_webhook/webhook0
+```
+To simply sanity check that the endpoint gets us something, try either of the following:
+```
+curl https://webhooks.mongodb-stitch.com/api/client/v2.0/app/arxivnewspaperfetcher-mkmia/service/arXivNewsPaperListener/incoming_webhook/webhook0 | wc
+```
+```
+curl https://webhooks.mongodb-stitch.com/api/client/v2.0/app/arxivnewspaperfetcher-mkmia/service/arXivNewsPaperListener/incoming_webhook/webhook0 | cut -c1-5000
 ```
