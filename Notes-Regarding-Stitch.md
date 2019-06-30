@@ -15,3 +15,8 @@ exports = function(payload, response) {
     return  all_documents;
 };
 ```
+
+To hit this endpoint, try the following:
+```
+curl https://webhooks.mongodb-stitch.com/api/client/v2.0/app/arxivnewspaperfetcher-mkmia/service/arXivNewsPaperListener/incoming_webhook/webhook0
+```
